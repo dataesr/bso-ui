@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 /* eslint-disable react/no-this-in-sfc */
 import { Col, Container, Row } from '@dataesr/react-dsfr';
 import Highcharts from 'highcharts';
@@ -22,7 +23,7 @@ HCExporting(Highcharts);
 HCExportingData(Highcharts);
 HighchartsAnnotations(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.repositories.dynamique-depot.chart-nombre-documents-depots' }) {
   const intl = useIntl();
   const { lastObservationSnap } = useGlobals();
   const [chartComments, setChartComments] = useState('');
@@ -77,12 +78,6 @@ function Chart({ domain, hasComments, hasFooter, id }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.repositories.dynamique-depot.chart-nombre-documents-depots',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,

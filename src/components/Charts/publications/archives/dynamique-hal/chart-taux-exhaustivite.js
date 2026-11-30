@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 /* eslint-disable react/no-this-in-sfc */
 import Highcharts from 'highcharts';
 import HCExportingData from 'highcharts/modules/export-data';
@@ -15,7 +16,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ hasFooter, hasComments, id, domain }) {
+function Chart({ domain = '', hasFooter = true, hasComments = true, id = 'publi.repositories.dynamique-hal.chart-taux exhaustivite' }) {
   const chartRef = useRef();
   const idWithDomain = withDomain(id, domain);
 
@@ -45,13 +46,6 @@ function Chart({ hasFooter, hasComments, id, domain }) {
     </ChartWrapper>
   );
 }
-
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.repositories.dynamique-hal.chart-taux exhaustivite',
-};
 
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),

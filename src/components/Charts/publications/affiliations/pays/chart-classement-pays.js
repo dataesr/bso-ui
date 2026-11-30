@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import Highcharts from 'highcharts';
 import HCExportingData from 'highcharts/modules/export-data';
 import HCExporting from 'highcharts/modules/exporting';
@@ -16,7 +17,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasFooter, id }) {
+function Chart({ domain = '', hasFooter = true, id = 'publi.affiliations.pays.chart-classement-pays' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const { beforeLastObservationSnap, lastObservationSnap } = useGlobals();
@@ -53,11 +54,6 @@ function Chart({ domain, hasFooter, id }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: '',
-  hasFooter: true,
-  id: 'publi.affiliations.pays.chart-classement-pays',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasFooter: PropTypes.bool,
