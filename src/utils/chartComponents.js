@@ -205,6 +205,9 @@ const chartComponents = {
   'general.dynamique.chart-evolution-10-years-within-1-year-drug': lazy(() => import(
     '../components/Charts/studies/general/dynamique-ouverture/chart-evolution-10-years-within-1-year-drug'
   )),
+  'general.dynamique.chart-evolution-families': lazy(() => import(
+    '../components/Charts/studies/general/dynamique-ouverture/chart-evolution-families'
+  )),
   'general.trajectoires.chart-repartition': lazy(() => import(
     '../components/Charts/studies/general/trajectoires/chart-repartition'
   )),

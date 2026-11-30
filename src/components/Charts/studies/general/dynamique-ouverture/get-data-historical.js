@@ -111,10 +111,10 @@ function useGetData(studyType, sponsor = '*', filterOnDrug = false) {
       capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
     );
     categories.push(
-      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+      capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
     );
     categories.push(
-      capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
     );
 
     const series = [];

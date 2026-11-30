@@ -325,7 +325,7 @@ function EssaisCliniques() {
               </GraphContent>
             </GraphItem>
 
-            {/* Les promoteurs [STAGING] */}
+            {/* Comparaison des promoteurs [STAGING] */}
             <GraphItem
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.promoteurs',
@@ -390,6 +390,11 @@ function EssaisCliniques() {
                   <BSOChart
                     domain='health'
                     id='promoteurs.impact.chart-repartition'
+                    studyType='Interventional'
+                  />
+                  <BSOChart
+                    domain='health'
+                    id='general.dynamique.chart-evolution-families'
                     studyType='Interventional'
                   />
                 </QuestionSection>

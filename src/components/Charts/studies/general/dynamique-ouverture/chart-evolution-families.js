@@ -1,0 +1,112 @@
+/* eslint-disable react/require-default-props */
+import '../../../graph.scss';
+
+import Highcharts from 'highcharts';
+import HCExportingData from 'highcharts/modules/export-data';
+import HCExporting from 'highcharts/modules/exporting';
+import HighchartsReact from 'highcharts-react-official';
+import PropTypes from 'prop-types';
+import { useEffect, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
+import { useSearchParams } from 'react-router-dom';
+
+import customComments from '../../../../../utils/chartComments';
+import { chartOptions } from '../../../../../utils/chartOptions';
+import {
+  domains,
+  graphIds,
+  studiesTypes,
+} from '../../../../../utils/constants';
+import {
+  capitalize,
+  isInProduction,
+  withDomain,
+  withtStudyType,
+} from '../../../../../utils/helpers';
+import ChartWrapper from '../../../../ChartWrapper';
+import SearchableSelect from '../../../../SearchableSelect';
+import GraphComments from '../../../graph-comments';
+import useGetData from './get-data';
+
+HCExporting(Highcharts);
+HCExportingData(Highcharts);
+
+function Chart({
+  domain = 'health',
+  hasComments = true,
+  hasFooter = true,
+  id = 'general.dynamique.chart-evolution-families',
+  studyType = 'Interventional',
+}) {
+  const intl = useIntl();
+  const chartRef = useRef();
+  const [searchParams] = useSearchParams();
+  const [chartComments, setChartComments] = useState('');
+  const [options, setOptions] = useState([]);
+  const bsoLocalAffiliation = searchParams.get('bsoLocalAffiliation') ?? '*';
+  const [sponsor, setSponsor] = useState('*');
+  const { allData, isError, isLoading } = useGetData(studyType, sponsor, bsoLocalAffiliation);
+  const { dataGraph2, years10Max, years10Min } = allData;
+  const idWithDomain = withDomain(id, domain);
+  const idWithDomainAndStudyType = withtStudyType(idWithDomain, studyType);
+  const optionsGraph = chartOptions[id].getOptions(
+    idWithDomain,
+    intl,
+    dataGraph2,
+    studyType,
+  );
+
+  useEffect(() => {
+    const opts = allData?.sponsors || [];
+    opts.unshift({
+      label: capitalize(intl.formatMessage({ id: 'app.all-sponsors' })),
+      value: '*',
+    });
+    setOptions(opts);
+  }, [allData.sponsors, intl]);
+
+  useEffect(() => {
+    setChartComments(customComments(allData, idWithDomainAndStudyType, intl));
+  }, [allData, idWithDomainAndStudyType, intl]);
+
+  return (
+    <ChartWrapper
+      chartRef={chartRef}
+      dataTitle={{ years10Max, years10Min }}
+      domain={domain}
+      hasComments={false}
+      hasFooter={hasFooter}
+      id={id}
+      isError={isError}
+      isLoading={isLoading || !allData}
+      studyType={studyType}
+    >
+      <SearchableSelect
+        isDisplayed={!isInProduction() && bsoLocalAffiliation === '*'}
+        label={intl.formatMessage({ id: 'app.sponsor-filter-label' })}
+        onChange={(e) => (e.length > 0 ? setSponsor(e) : null)}
+        options={options}
+        selected={sponsor}
+      />
+      <HighchartsReact
+        highcharts={Highcharts}
+        id={idWithDomainAndStudyType}
+        options={optionsGraph}
+        ref={chartRef}
+      />
+      {hasComments && chartComments && (
+        <GraphComments comments={chartComments} hasFooter={hasFooter} />
+      )}
+    </ChartWrapper>
+  );
+}
+
+Chart.propTypes = {
+  domain: PropTypes.oneOf(domains),
+  hasComments: PropTypes.bool,
+  hasFooter: PropTypes.bool,
+  id: PropTypes.oneOf(graphIds),
+  studyType: PropTypes.oneOf(studiesTypes),
+};
+
+export default Chart;

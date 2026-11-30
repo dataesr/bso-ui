@@ -8,6 +8,27 @@ import openalex from '../../../../../config/openalex.json';
 import getFetchOptions from '../../../../../utils/chartFetchOptions';
 import { capitalize, getCSSValue } from '../../../../../utils/helpers';
 
+const getNameFromAffiliation = (bsoLocalAffiliation) => {
+  let bsoLocalName = bsoLocalAffiliation;
+  // Merge the 2 sources files: ./src/config/openalex.json and ./src/config/locals.json
+  // If a key is present in both files, locals.json is the one the should be kept
+  const allNames = { ...openalex, ...locals };
+  const matched = Object.keys(allNames).filter((key) => [
+    allNames[key]?.paysage?.toLowerCase(),
+    allNames[key]?.ror?.toLowerCase(),
+    allNames[key]?.ror?.replace('https://ror.org/', '')?.toLowerCase(),
+    allNames[key]?.openalex?.toLowerCase(),
+    allNames[key]?.openalex
+      ?.replace('https://openalex.org/institutions/', '')
+      ?.toLowerCase(),
+  ].includes(bsoLocalAffiliation));
+  if (bsoLocalAffiliation && matched.length > 0) {
+    bsoLocalName = matched[0].toLocaleLowerCase();
+    bsoLocalName = allNames?.[bsoLocalName]?.name ?? bsoLocalName;
+  }
+  return bsoLocalName;
+};
+
 function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterOnDrug = false) {
   const intl = useIntl();
   const [allData, setData] = useState({});
@@ -24,22 +45,6 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
     const years10Min = years10Max - 9;
     const years3Max = lastObservationYear - 3;
     const years3Min = years3Max - 6;
-
-    // Merge the 2 sources files: ./src/config/openalex.json and ./src/config/locals.json
-    // If a key is present in both files, locals.json is the one the should be kept
-    let bsoLocalName = bsoLocalAffiliation;
-    const allNames = { ...openalex, ...locals };
-    const matched = Object.keys(allNames).filter((key) => [
-      allNames[key]?.paysage?.toLowerCase(),
-      allNames[key]?.ror?.toLowerCase(),
-      allNames[key]?.ror?.replace('https://ror.org/', '')?.toLowerCase(),
-      allNames[key]?.openalex?.toLowerCase(),
-      allNames[key]?.openalex?.replace('https://openalex.org/institutions/', '')?.toLowerCase(),
-    ].includes(bsoLocalAffiliation));
-    if (bsoLocalAffiliation && matched.length > 0) {
-      bsoLocalName = matched[0].toLocaleLowerCase();
-      bsoLocalName = allNames?.[bsoLocalName]?.name ?? bsoLocalName;
-    }
 
     const querySponsorsList = getFetchOptions({
       key: 'sponsorsList',
@@ -64,6 +69,45 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       ],
       objectType: ['clinicalTrials'],
     });
+    const queryHasResultsFilterByChu = getFetchOptions({
+      key: 'studiesDynamiqueOuvertureSponsor',
+      parameters: [
+        studyType,
+        '*',
+        'CHU',
+        '*',
+        years10Min,
+        years10Max,
+        observationSnap,
+      ],
+      objectType: ['clinicalTrials'],
+    });
+    const queryHasResultsFilterByClcc = getFetchOptions({
+      key: 'studiesDynamiqueOuvertureSponsor',
+      parameters: [
+        studyType,
+        '*',
+        'CLCC',
+        '*',
+        years10Min,
+        years10Max,
+        observationSnap,
+      ],
+      objectType: ['clinicalTrials'],
+    });
+    const queryHasResultsFilterByEspic = getFetchOptions({
+      key: 'studiesDynamiqueOuvertureSponsor',
+      parameters: [
+        studyType,
+        '*',
+        'ESPIC',
+        '*',
+        years10Min,
+        years10Max,
+        observationSnap,
+      ],
+      objectType: ['clinicalTrials'],
+    });
     const queryHasResultsWithin3Years = getFetchOptions({
       key: 'studiesDynamiqueOuvertureWithin3Years',
       parameters: [studyType, '*', '*', years3Min, years3Max, observationSnap],
@@ -81,6 +125,15 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       queryHasResultsFilterBySponsor.query.bool.filter.push({
         terms: { 'intervention_type.keyword': ['DRUG', 'DRUG (presumed)'] },
       });
+      queryHasResultsFilterByChu.query.bool.filter.push({
+        terms: { 'intervention_type.keyword': ['DRUG', 'DRUG (presumed)'] },
+      });
+      queryHasResultsFilterByClcc.query.bool.filter.push({
+        terms: { 'intervention_type.keyword': ['DRUG', 'DRUG (presumed)'] },
+      });
+      queryHasResultsFilterByEspic.query.bool.filter.push({
+        terms: { 'intervention_type.keyword': ['DRUG', 'DRUG (presumed)'] },
+      });
       queryHasResultsWithin3Years.query.bool.filter.push({
         terms: { 'intervention_type.keyword': ['DRUG', 'DRUG (presumed)'] },
       });
@@ -94,12 +147,22 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       Axios.post(ES_STUDIES_API_URL, queryHasResultsFilterBySponsor, HEADERS),
     );
     queries.push(
+      Axios.post(ES_STUDIES_API_URL, queryHasResultsFilterByChu, HEADERS),
+    );
+    queries.push(
+      Axios.post(ES_STUDIES_API_URL, queryHasResultsFilterByClcc, HEADERS),
+    );
+    queries.push(
+      Axios.post(ES_STUDIES_API_URL, queryHasResultsFilterByEspic, HEADERS),
+    );
+    queries.push(
       Axios.post(ES_STUDIES_API_URL, queryHasResultsWithin3Years, HEADERS),
     );
     queries.push(
       Axios.post(ES_STUDIES_API_URL, queryHasResultsWithin1Year, HEADERS),
     );
     const series1 = [{ data: [] }];
+    const series2 = [{ data: [] }];
     const series3 = [{ data: [] }];
     const series4 = [{ data: [] }];
     const results = await Axios.all(queries);
@@ -111,8 +174,11 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
     );
     const dataHasResults = results[1].data.aggregations;
     const dataHasResultsFilterBySponsor = results[2].data.aggregations;
-    const dataHasResultsWithin3Years = results[3].data.aggregations;
-    const dataHasResultsWithin1Year = results[4].data.aggregations;
+    const dataHasResultsFilterByChu = results[3].data.aggregations;
+    const dataHasResultsFilterByClcc = results[4].data.aggregations;
+    const dataHasResultsFilterByEspic = results[5].data.aggregations;
+    const dataHasResultsWithin3Years = results[6].data.aggregations;
+    const dataHasResultsWithin1Year = results[7].data.aggregations;
     const dataHasResultsAcademic = dataHasResults.by_sponsor_type.buckets.find(
       (ele) => ele.key === 'academique',
     );
@@ -228,25 +294,139 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       dataHasResultsFilterBySponsor?.by_has_result.buckets.find(
         (el) => el.key === 1,
       );
+    const dataHasResultsFilterByChuWithResults =
+      dataHasResultsFilterByChu?.by_has_result.buckets.find(
+        (el) => el.key === 1,
+      );
+    const dataHasResultsFilterByClccWithResults =
+      dataHasResultsFilterByClcc?.by_has_result.buckets.find(
+        (el) => el.key === 1,
+      );
+    const dataHasResultsFilterByEspicWithResults =
+      dataHasResultsFilterByEspic?.by_has_result.buckets.find(
+        (el) => el.key === 1,
+      );
     const dataHasResultsFilterBySponsorWithoutResults =
       dataHasResultsFilterBySponsor?.by_has_result.buckets.find(
+        (ele) => ele.key === 0,
+      );
+    const dataHasResultsFilterByChuWithoutResults =
+      dataHasResultsFilterByChu?.by_has_result.buckets.find(
+        (ele) => ele.key === 0,
+      );
+    const dataHasResultsFilterByClccWithoutResults =
+      dataHasResultsFilterByChu?.by_has_result.buckets.find(
+        (ele) => ele.key === 0,
+      );
+    const dataHasResultsFilterByEspicWithoutResults =
+      dataHasResultsFilterByChu?.by_has_result.buckets.find(
         (ele) => ele.key === 0,
       );
 
     // The horizontal bars order is defined by the categories order
     const categories = [];
-    if (sponsor !== '*') categories.push(sponsor);
-    if (bsoLocalAffiliation !== '*') categories.push(bsoLocalName);
+    const categories2 = [];
+    if (sponsor !== '*') {
+      categories.push(sponsor);
+      categories2.push(sponsor);
+    }
+    if (bsoLocalAffiliation !== '*') {
+      categories.push(getNameFromAffiliation(bsoLocalAffiliation));
+      categories2.push(getNameFromAffiliation(bsoLocalAffiliation));
+    }
     categories.push(
       capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
     );
     categories.push(
-      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
-    );
-    categories.push(
       capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
     );
+    categories.push(
+      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+    );
+    categories2.push('CHU');
+    categories2.push('CLCC');
+    categories2.push('ESPIC');
+    categories2.push(
+      capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+    );
+    categories2.push(
+      capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
+    );
+    categories2.push(
+      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+    );
 
+    series2[0].data.push({
+      color: getCSSValue('--lead-sponsor-highlight'),
+      name: 'CHU',
+      y:
+        100 *
+        ((dataHasResultsFilterByChuWithResults?.doc_count || 0) /
+          ((dataHasResultsFilterByChuWithResults?.doc_count || 0) +
+            (dataHasResultsFilterByChuWithoutResults?.doc_count || 0))),
+      y_abs: dataHasResultsFilterByChuWithResults?.doc_count || 0,
+      y_tot:
+        (dataHasResultsFilterByChuWithResults?.doc_count || 0) +
+        (dataHasResultsFilterByChuWithoutResults?.doc_count || 0),
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
+    series2[0].data.push({
+      color: getCSSValue('--lead-sponsor-highlight'),
+      name: 'CLCC',
+      y:
+        100 *
+        ((dataHasResultsFilterByClccWithResults?.doc_count || 0) /
+          ((dataHasResultsFilterByClccWithResults?.doc_count || 0) +
+            (dataHasResultsFilterByClccWithoutResults?.doc_count || 0))),
+      y_abs: dataHasResultsFilterByClccWithResults?.doc_count || 0,
+      y_tot:
+        (dataHasResultsFilterByClccWithResults?.doc_count || 0) +
+        (dataHasResultsFilterByClccWithoutResults?.doc_count || 0),
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
+    series2[0].data.push({
+      color: getCSSValue('--lead-sponsor-highlight'),
+      name: 'ESPIC',
+      y:
+        100 *
+        ((dataHasResultsFilterByEspicWithResults?.doc_count || 0) /
+          ((dataHasResultsFilterByEspicWithResults?.doc_count || 0) +
+            (dataHasResultsFilterByEspicWithoutResults?.doc_count || 0))),
+      y_abs: dataHasResultsFilterByEspicWithResults?.doc_count || 0,
+      y_tot:
+        (dataHasResultsFilterByEspicWithResults?.doc_count || 0) +
+        (dataHasResultsFilterByEspicWithoutResults?.doc_count || 0),
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
+    series1[0].data.push({
+      color: getCSSValue('--lead-sponsor-public'),
+      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      y: !dataHasResultsAcademic?.doc_count
+        ? 0
+        : 100 *
+          ((dataHasResultsAcademicWithResults?.doc_count ?? 0) /
+            dataHasResultsAcademic?.doc_count),
+      y_abs: dataHasResultsAcademicWithResults?.doc_count ?? 0,
+      y_tot: dataHasResultsAcademic?.doc_count ?? 0,
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
+    series2[0].data.push({
+      color: getCSSValue('--lead-sponsor-public'),
+      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      y: !dataHasResultsAcademic?.doc_count
+        ? 0
+        : 100 *
+          ((dataHasResultsAcademicWithResults?.doc_count ?? 0) /
+            dataHasResultsAcademic?.doc_count),
+      y_abs: dataHasResultsAcademicWithResults?.doc_count ?? 0,
+      y_tot: dataHasResultsAcademic?.doc_count ?? 0,
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
     series1[0].data.push({
       color: getCSSValue('--blue-soft-100'),
       name: capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
@@ -265,16 +445,21 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       yearMax: years10Max,
       yearMin: years10Min,
     });
-    series1[0].data.push({
-      color: getCSSValue('--lead-sponsor-public'),
-      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
-      y: !dataHasResultsAcademic?.doc_count
-        ? 0
-        : 100 *
-          ((dataHasResultsAcademicWithResults?.doc_count ?? 0) /
-            dataHasResultsAcademic?.doc_count),
-      y_abs: dataHasResultsAcademicWithResults?.doc_count ?? 0,
-      y_tot: dataHasResultsAcademic?.doc_count ?? 0,
+    series2[0].data.push({
+      color: getCSSValue('--blue-soft-100'),
+      name: capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
+      y:
+        !dataHasResultsAcademic?.doc_count && !dataHasResultsIndustrial?.doc_count
+          ? 0
+          : 100 *
+            (((dataHasResultsAcademicWithResults?.doc_count ?? 0) + (dataHasResultsIndustrialWithResults?.doc_count ?? 0))
+            / ((dataHasResultsAcademic?.doc_count ?? 0) + (dataHasResultsIndustrial?.doc_count ?? 0))),
+      y_abs:
+        (dataHasResultsAcademicWithResults?.doc_count ?? 0) +
+        (dataHasResultsIndustrialWithResults?.doc_count ?? 0),
+      y_tot:
+        (dataHasResultsAcademic?.doc_count ?? 0) +
+        (dataHasResultsIndustrial?.doc_count ?? 0),
       yearMax: years10Max,
       yearMin: years10Min,
     });
@@ -290,6 +475,32 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       y_tot: dataHasResultsIndustrial?.doc_count ?? 0,
       yearMax: years10Max,
       yearMin: years10Min,
+    });
+    series2[0].data.push({
+      color: getCSSValue('--lead-sponsor-privee'),
+      name: capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+      y: !dataHasResultsIndustrial?.doc_count
+        ? 0
+        : 100 *
+          ((dataHasResultsIndustrialWithResults?.doc_count ?? 0) /
+            dataHasResultsIndustrial?.doc_count),
+      y_abs: dataHasResultsIndustrialWithResults?.doc_count ?? 0,
+      y_tot: dataHasResultsIndustrial?.doc_count ?? 0,
+      yearMax: years10Max,
+      yearMin: years10Min,
+    });
+    const publicLeadSponsorsRate3 =
+      100 *
+      ((dataHasResultsWithin3YearsAcademicWithResultsLastYear?.doc_count ?? 0) /
+        dataHasResultsWithin3YearsAcademicLastYearCount);
+    series3[0].data.push({
+      color: getCSSValue('--lead-sponsor-public'),
+      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      y: publicLeadSponsorsRate3,
+      y_abs:
+        dataHasResultsWithin3YearsAcademicWithResultsLastYear?.doc_count ?? 0,
+      y_tot: dataHasResultsWithin3YearsAcademicLastYearCount,
+      yearMax: years3Max,
     });
     const allLeadSponsorRate3 =
       100 *
@@ -311,19 +522,6 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
         dataHasResultsWithin3YearsIndustrialCount,
       yearMax: years3Max,
     });
-    const publicLeadSponsorsRate3 =
-      100 *
-      ((dataHasResultsWithin3YearsAcademicWithResultsLastYear?.doc_count ?? 0) /
-        dataHasResultsWithin3YearsAcademicLastYearCount);
-    series3[0].data.push({
-      color: getCSSValue('--lead-sponsor-public'),
-      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
-      y: publicLeadSponsorsRate3,
-      y_abs:
-        dataHasResultsWithin3YearsAcademicWithResultsLastYear?.doc_count ?? 0,
-      y_tot: dataHasResultsWithin3YearsAcademicLastYearCount,
-      yearMax: years3Max,
-    });
     const privateLeadSponsorsRate3 =
       100 *
       ((dataHasResultsWithin3YearsIndustrialWithResultsLastYear?.doc_count ??
@@ -337,6 +535,19 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
         dataHasResultsWithin3YearsIndustrialWithResultsLastYear?.doc_count ?? 0,
       y_tot: dataHasResultsWithin3YearsIndustrialCount,
       yearMax: years3Max,
+    });
+    const publicLeadSponsorsRate4 =
+      100 *
+      ((dataHasResultsWithin1YearAcademicWithResultsLastYear?.doc_count ?? 0) /
+        academicTotalLastYear4);
+    series4[0].data.push({
+      color: getCSSValue('--lead-sponsor-public'),
+      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      y: publicLeadSponsorsRate4,
+      y_abs:
+        dataHasResultsWithin1YearAcademicWithResultsLastYear?.doc_count ?? 0,
+      y_tot: academicTotalLastYear4,
+      yearMax: years10Max,
     });
     const allLeadSponsorRate4 =
       100 *
@@ -357,19 +568,6 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
         dataHasResultsWithin1YearIndustrialLastYearCount,
       yearMax: years10Max,
     });
-    const publicLeadSponsorsRate4 =
-      100 *
-      ((dataHasResultsWithin1YearAcademicWithResultsLastYear?.doc_count ?? 0) /
-        academicTotalLastYear4);
-    series4[0].data.push({
-      color: getCSSValue('--lead-sponsor-public'),
-      name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
-      y: publicLeadSponsorsRate4,
-      y_abs:
-        dataHasResultsWithin1YearAcademicWithResultsLastYear?.doc_count ?? 0,
-      y_tot: academicTotalLastYear4,
-      yearMax: years10Max,
-    });
     const privateLeadSponsorsRate4 =
       100 *
       ((dataHasResultsWithin1YearIndustrialWithResultsLastYear?.doc_count ??
@@ -387,6 +585,21 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
 
     if (sponsor !== '*') {
       series1[0].data.push({
+        color: getCSSValue('--lead-sponsor-highlight'),
+        name: sponsor,
+        y:
+          100 *
+          ((dataHasResultsFilterBySponsorWithResults?.doc_count || 0) /
+            ((dataHasResultsFilterBySponsorWithResults?.doc_count || 0) +
+              (dataHasResultsFilterBySponsorWithoutResults?.doc_count || 0))),
+        y_abs: dataHasResultsFilterBySponsorWithResults?.doc_count || 0,
+        y_tot:
+          (dataHasResultsFilterBySponsorWithResults?.doc_count || 0) +
+          (dataHasResultsFilterBySponsorWithoutResults?.doc_count || 0),
+        yearMax: years10Max,
+        yearMin: years10Min,
+      });
+      series2[0].data.push({
         color: getCSSValue('--lead-sponsor-highlight'),
         name: sponsor,
         y:
@@ -428,7 +641,22 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
     if (bsoLocalAffiliation !== '*') {
       series1[0].data.push({
         color: getCSSValue('--lead-sponsor-highlight'),
-        name: bsoLocalName,
+        name: getNameFromAffiliation(bsoLocalAffiliation),
+        y:
+          100 *
+          ((dataHasResultsFilterBySponsorWithResults?.doc_count || 0) /
+            ((dataHasResultsFilterBySponsorWithResults?.doc_count || 0) +
+              (dataHasResultsFilterBySponsorWithoutResults?.doc_count || 0))),
+        y_abs: dataHasResultsFilterBySponsorWithResults?.doc_count || 0,
+        y_tot:
+          (dataHasResultsFilterBySponsorWithResults?.doc_count || 0) +
+          (dataHasResultsFilterBySponsorWithoutResults?.doc_count || 0),
+        yearMax: years10Max,
+        yearMin: years10Min,
+      });
+      series2[0].data.push({
+        color: getCSSValue('--lead-sponsor-highlight'),
+        name: getNameFromAffiliation(bsoLocalAffiliation),
         y:
           100 *
           ((dataHasResultsFilterBySponsorWithResults?.doc_count || 0) /
@@ -444,6 +672,7 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
     }
 
     const dataGraph1 = { categories, series: series1 };
+    const dataGraph2 = { categories: categories2, series: series2 };
     const dataGraph3 = { categories, series: series3 };
     const dataGraph4 = { categories, series: series4 };
 
@@ -524,17 +753,17 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
 
     const series5 = [
       {
-        id: 'public',
-        color: getCSSValue('--lead-sponsor-public'),
-        data: academicData5,
-        name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
-        pointPlacement: -0.2,
-      },
-      {
         id: 'prive',
         color: getCSSValue('--lead-sponsor-privee'),
         data: industrialData5,
         name: capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+        pointPlacement: -0.2,
+      },
+      {
+        id: 'public',
+        color: getCSSValue('--lead-sponsor-public'),
+        data: academicData5,
+        name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
       },
       {
         id: 'main',
@@ -633,17 +862,17 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
 
     const series6 = [
       {
-        id: 'public',
-        color: getCSSValue('--lead-sponsor-public'),
-        data: academicData6,
-        name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
-        pointPlacement: -0.2,
-      },
-      {
         id: 'prive',
         color: getCSSValue('--lead-sponsor-privee'),
         data: industrialData6,
         name: capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+        pointPlacement: -0.2,
+      },
+      {
+        id: 'public',
+        color: getCSSValue('--lead-sponsor-public'),
+        data: academicData6,
+        name: capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
       },
       {
         id: 'main',
@@ -704,6 +933,7 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
     return {
       comments,
       dataGraph1,
+      dataGraph2,
       dataGraph3,
       dataGraph4,
       dataGraph5,

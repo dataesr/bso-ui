@@ -82,10 +82,10 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
     );
     categories.push(
-      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
+      capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
     );
     categories.push(
-      capitalize(intl.formatMessage({ id: 'app.sponsor.academique' })),
+      capitalize(intl.formatMessage({ id: 'app.sponsor.industriel' })),
     );
 
     const sponsors = results[0].data.aggregations.by_sponsor.buckets.map(
@@ -124,10 +124,10 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
       name: capitalize(intl.formatMessage({ id: 'app.all-sponsor-types' })),
       y: !dataHasResultsWithin1YearAcademic?.doc_count && !dataHasResultsWithin1YearIndustrial?.doc_count ? 0 :
         100
-        * ((dataHasResultsWithin1YearAcademicWithResults?.doc_count ?? 0
-          + dataHasResultsWithin1YearIndustrialWithResults?.doc_count ?? 0)
-          / (dataHasResultsWithin1YearAcademic?.doc_count ?? 0
-            + dataHasResultsWithin1YearIndustrial?.doc_count ?? 0)),
+        * (((dataHasResultsWithin1YearAcademicWithResults?.doc_count ?? 0)
+          + (dataHasResultsWithin1YearIndustrialWithResults?.doc_count ?? 0))
+          / ((dataHasResultsWithin1YearAcademic?.doc_count ?? 0)
+            + (dataHasResultsWithin1YearIndustrial?.doc_count ?? 0))),
       y_abs:
         (dataHasResultsWithin1YearAcademicWithResults?.doc_count ?? 0)
         + (dataHasResultsWithin1YearIndustrialWithResults?.doc_count ?? 0),
@@ -169,19 +169,14 @@ function useGetData(studyType, sponsor = '*', bsoLocalAffiliation = '*', filterO
         name: sponsor,
         y:
           100
-          * ((dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count
-            || 0)
-            / ((dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count
-              || 0)
-              + (dataHasResultsWithin1YearFilterBySponsorWithoutResults?.doc_count
-                || 0))),
+          * ((dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count ?? 0)
+            / ((dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count ?? 0)
+              + (dataHasResultsWithin1YearFilterBySponsorWithoutResults?.doc_count ?? 0))),
         y_abs:
-          dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count || 0,
+          dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count ?? 0,
         y_tot:
-          (dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count
-            || 0)
-          + (dataHasResultsWithin1YearFilterBySponsorWithoutResults?.doc_count
-            || 0),
+          (dataHasResultsWithin1YearFilterBySponsorWithResults?.doc_count ?? 0)
+          + (dataHasResultsWithin1YearFilterBySponsorWithoutResults?.doc_count ?? 0),
         yearMax: years10Max,
         yearMin: years10Min,
       });
