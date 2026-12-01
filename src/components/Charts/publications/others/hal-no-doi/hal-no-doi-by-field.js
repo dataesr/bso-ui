@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import Highcharts from 'highcharts';
 import HCExportingData from 'highcharts/modules/export-data';
 import HCExporting from 'highcharts/modules/exporting';
@@ -18,7 +19,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.others.hal-no-doi.hal-no-doi-by-field' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const idWithDomain = withDomain(id, domain);
@@ -64,13 +65,6 @@ function Chart({ domain, hasComments, hasFooter, id }) {
   );
 }
 
-// TODO remove publi studyType from id
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.others.hal-no-doi.hal-no-doi-by-field',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,

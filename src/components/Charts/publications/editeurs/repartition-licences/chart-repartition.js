@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Toggle } from '@dataesr/react-dsfr';
 import Axios from 'axios';
 import Highcharts from 'highcharts';
@@ -25,7 +26,7 @@ treemapModule(Highcharts);
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.publishers.repartition-licences.chart-repartition' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [chartComments, setChartComments] = useState('');
@@ -108,13 +109,6 @@ function Chart({ domain, hasComments, hasFooter, id }) {
     </ChartWrapper>
   );
 }
-
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.publishers.repartition-licences.chart-repartition',
-};
 
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),

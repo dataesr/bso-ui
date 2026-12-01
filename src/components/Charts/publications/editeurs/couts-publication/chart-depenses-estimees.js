@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import Axios from 'axios';
 import Highcharts from 'highcharts';
 import HCExportingData from 'highcharts/modules/export-data';
@@ -22,7 +23,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ hasFooter, hasComments, id, domain }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.publishers.couts-publication.chart-depenses-estimees' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [options, setOptions] = useState([]);
@@ -101,12 +102,6 @@ function Chart({ hasFooter, hasComments, id, domain }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.publishers.couts-publication.chart-depenses-estimees',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,

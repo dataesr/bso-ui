@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 /* eslint-disable react/no-this-in-sfc */
 import Highcharts from 'highcharts';
 import HCMore from 'highcharts/highcharts-more';
@@ -23,7 +24,7 @@ HCExportingData(Highcharts);
 HCMore(Highcharts);
 HighchartsAnnotations(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.publishers.politiques-ouverture.chart-comparaison' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [chartComments, setChartComments] = useState('');
@@ -73,12 +74,6 @@ function Chart({ domain, hasComments, hasFooter, id }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.publishers.politiques-ouverture.chart-comparaison',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,

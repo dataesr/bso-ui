@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Radio, RadioGroup } from '@dataesr/react-dsfr';
 import Axios from 'axios';
 import Highcharts from 'highcharts';
@@ -27,7 +28,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.general.langues.chart-publications-by-year' }) {
   const [chartComments, setChartComments] = useState('');
   const [isPercent, setPercent] = useState(false);
   const [options, setOptions] = useState([]);
@@ -149,12 +150,6 @@ function Chart({ domain, hasComments, hasFooter, id }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.general.langues.chart-publications-by-year',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,
