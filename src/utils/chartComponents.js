@@ -428,6 +428,11 @@ const chartComponents = {
   // Policy
   'other.policy.open-science-policy': lazy(() => import('../components/Charts/policy/institutions/institutions')),
   'other.policy.open-science-policy-staff': lazy(() => import('../components/Charts/policy/staff/staff')),
+  // APC
+  'publi.apc.evolution': lazy(() => import('../components/Charts/publications/apc/evolution')),
+  'publi.apc.fields': lazy(() => import('../components/Charts/publications/apc/fields')),
+  'publi.apc.inflation': lazy(() => import('../components/Charts/publications/apc/inflation')),
+  'publi.apc.read-and-publish': lazy(() => import('../components/Charts/publications/apc/read-and-publish')),
 };
 
 export default chartComponents;

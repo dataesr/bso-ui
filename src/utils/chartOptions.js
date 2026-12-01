@@ -5851,6 +5851,10 @@ export const chartOptions = {
   },
   'other.policy.open-science-policy': {},
   'other.policy.open-science-document': {},
+  'publi.apc.evolution': {},
+  'publi.apc.read-and-publish': {},
+  'publi.apc.inflation': {},
+  'publi.apc.fields': {},
   'general.waste.money-waste': {
     getOptions: (id, intl, data, studyType) => {
       const options = getGraphOptions({ id, intl, studyType });

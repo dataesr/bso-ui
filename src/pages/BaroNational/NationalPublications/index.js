@@ -705,7 +705,7 @@ export default function NationalPublications() {
               </GraphContent>
             </GraphItem>
 
-            {/* A valider */}
+            {/* A décider */}
             <GraphItem
               paths={['/publications/a-decider', '/publications/to-be-decided']}
               mainLabel={intl.formatMessage({
@@ -738,6 +738,39 @@ export default function NationalPublications() {
                   <BSOChart id='publi.others.sources.publications-by-source' />
                   <BSOChart id='publi.others.hal-no-doi.hal-no-doi-by-field' />
                   <BSOChart id='publi.others.hal-no-doi.hal-no-doi-by-field-by-year' />
+                </QuestionSection>
+              </GraphContent>
+            </GraphItem>
+
+            {/* Frais de publication */}
+            <GraphItem
+              paths={['/publications/apc', '/publications/to-be-decided']}
+              mainLabel={intl.formatMessage({
+                id: 'app.publi.apc',
+              })}
+              links={[
+                {
+                  label: intl.formatMessage({
+                    id: 'app.publi.navigation.go-to-page',
+                  }),
+                  href: {
+                    en: '/publications/apc?id=to-be-decided.international-collaborations',
+                    fr: '/publications/apc?id=to-be-decided.international-collaborations',
+                  },
+                },
+              ]}
+              isDisplayed={!isInProduction()}
+            >
+              <GraphContent isDisplayed={!isInProduction()}>
+                <QuestionSection
+                  anchorId='to-be-decided.international-collaborations'
+                  intlKey=''
+                  backgroundColor={blueSoft50}
+                >
+                  <BSOChart id='publi.apc.evolution' />
+                  <BSOChart id='publi.apc.read-and-publish' />
+                  <BSOChart id='publi.apc.inflation' />
+                  <BSOChart id='publi.apc.fields' />
                 </QuestionSection>
               </GraphContent>
             </GraphItem>

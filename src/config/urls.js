@@ -33,6 +33,10 @@ export default {
         en: '/publications/integrity',
         fr: '/publications/integrite',
       },
+      {
+        en: '/publications/apc',
+        fr: '/publications/apc',
+      },
     ],
     en: '/publications',
     fr: '/publications',

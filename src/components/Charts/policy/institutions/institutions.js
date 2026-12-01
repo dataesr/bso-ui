@@ -162,8 +162,6 @@ function Chart() {
       domain=''
       hasComments={false}
       id={id}
-      isError={false}
-      isLoading={false}
     >
       <HighchartsReact
         highcharts={Highcharts}
