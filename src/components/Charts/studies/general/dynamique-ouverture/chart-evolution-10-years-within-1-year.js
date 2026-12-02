@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import '../../../graph.scss';
 
 import Highcharts from 'highcharts';
@@ -30,7 +31,7 @@ import useGetData from './get-data-10-years-within-1-year';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id, studyType }) {
+function Chart({ domain = 'health', hasComments = true, hasFooter = true, id = 'general.dynamique.chart-evolution-10-years-within-1-year', studyType = 'Interventional' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [searchParams] = useSearchParams();
@@ -94,13 +95,6 @@ function Chart({ domain, hasComments, hasFooter, id, studyType }) {
   );
 }
 
-Chart.defaultProps = {
-  domain: 'health',
-  hasComments: true,
-  hasFooter: true,
-  id: 'general.dynamique.chart-evolution-10-years-within-1-year',
-  studyType: 'Interventional',
-};
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,

@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Radio, RadioGroup } from '@dataesr/react-dsfr';
 import Highcharts from 'highcharts';
 import HCExportingData from 'highcharts/modules/export-data';
@@ -19,7 +20,7 @@ import useGetData from './get-data-by-publisher';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ domain, hasComments, hasFooter, id }) {
+function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.others.preprints.chart-by-publisher' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [chartComments, setChartComments] = useState('');
@@ -109,13 +110,7 @@ function Chart({ domain, hasComments, hasFooter, id }) {
     </ChartWrapper>
   );
 }
-// TODO remove publi studyType from id
-Chart.defaultProps = {
-  domain: '',
-  hasComments: true,
-  hasFooter: true,
-  id: 'publi.others.preprints.chart-by-publisher',
-};
+
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),
   hasComments: PropTypes.bool,
