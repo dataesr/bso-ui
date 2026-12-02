@@ -60,82 +60,98 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
     ...optionsGraphModel.xAxis,
     type: 'category',
     categories: [
-      2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+      2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
     ],
   };
   optionsGraphModel.yAxis = {
     ...optionsGraphModel.yAxis,
     stackLabels: { enabled: true },
-    title: { text: 'Nombre d\'articles' },
+    title: { text: 'Nombre de publications' },
   };
 
-  const data = useMemo(() => [[
-    {
-      data: [
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 325, 593, 1637, 2030,
-      ],
-      name: 'Sciences de la vie : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
-    },
-    {
-      data: [
-        2059, 2128, 2288, 2483, 2757, 2884, 3226,
-        3881, 4447, 4356, 4320, 3295, 3226,
-      ],
-      name: 'Sciences de la vie : avec frais unitaires estimés (documents)',
-    },
-  ], [
-    {
-      data: [
-        0, 0, 0, 0, 0, 0, 0, 3, 0, 343, 697, 2732, 3460,
-      ],
-      name: 'Santé : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
-    },
-    {
-      data: [
-        1670, 1987, 2113, 2268, 2674, 2957, 3530, 4897,
-        5734, 6129, 5882, 4621, 4754,
-      ],
-      name: 'Santé : avec frais unitaires estimés (documents)',
-    },
-  ], [
-    {
-      data: [
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 804, 1175, 4189, 5105,
-      ],
-      name: 'Sciences physiques : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
-    },
-    {
-      data: [
-        953, 1108, 1494, 1741, 2155, 2626, 3243, 4221,
-        5236, 5356, 6026, 4716, 4678,
-      ],
-      name: 'Sciences physiques : avec frais unitaires estimés (documents)',
-    },
-  ], [
-    {
-      data: [
-        0, 0, 0, 0, 0, 0, 0, 1, 1, 123, 232, 755, 980,
-      ],
-      name: 'Sciences humaines et sociales : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
-    },
-    {
-      data: [
-        246, 298, 343, 355, 464, 534, 654, 908, 1232,
-        1386, 1348, 1230, 1271,
-      ],
-      name: 'Sciences humaines et sociales : avec frais unitaires estimés (documents)',
-    },
-  ]], []);
+  const data = useMemo(() => [{
+    data: [
+      {
+        data: [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 325, 593, 1637, 2030,
+        ],
+        name: 'Sciences de la vie : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
+      },
+      {
+        data: [
+          2059, 2128, 2288, 2483, 2757, 2884, 3226,
+          3881, 4447, 4356, 4320, 3295, 3226,
+        ],
+        name: 'Sciences de la vie : avec frais unitaires estimés (documents)',
+      },
+    ],
+    name: 'Sciences de la vie',
+  }, {
+    data: [
+      {
+        data: [
+          0, 0, 0, 0, 0, 0, 0, 3, 0, 343, 697, 2732, 3460,
+        ],
+        name: 'Santé : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
+      },
+      {
+        data: [
+          1670, 1987, 2113, 2268, 2674, 2957, 3530, 4897,
+          5734, 6129, 5882, 4621, 4754,
+        ],
+        name: 'Santé : avec frais unitaires estimés (documents)',
+      },
+    ],
+    name: 'Santé',
+  }, {
+    data: [
+      {
+        data: [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 804, 1175, 4189, 5105,
+        ],
+        name: 'Sciences physiques : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
+      },
+      {
+        data: [
+          953, 1108, 1494, 1741, 2155, 2626, 3243, 4221,
+          5236, 5356, 6026, 4716, 4678,
+        ],
+        name: 'Sciences physiques : avec frais unitaires estimés (documents)',
+      },
+    ],
+    name: 'Sciences physiques',
+  }, {
+    data: [
+      {
+        data: [
+          0, 0, 0, 0, 0, 0, 0, 1, 1, 123, 232, 755, 980,
+        ],
+        name: 'Sciences humaines et sociales : ouverts sous accord R&P, sans frais estimés (documents) (Couperin)',
+      },
+      {
+        data: [
+          246, 298, 343, 355, 464, 534, 654, 908, 1232,
+          1386, 1348, 1230, 1271,
+        ],
+        name: 'Sciences humaines et sociales : avec frais unitaires estimés (documents)',
+      },
+    ],
+    name: 'Sciences humaines et sociales',
+  }], []);
 
   const graphs = data.map((d) => {
     const optionsGraph = JSON.parse(JSON.stringify(optionsGraphModel));
     optionsGraph.series[0] = {
       ...optionsGraph.series[0],
-      ...d[0],
+      ...d.data[0],
     };
     optionsGraph.series[1] = {
       ...optionsGraph.series[1],
-      ...d[1],
+      ...d.data[1],
+    };
+    optionsGraph.title = {
+      ...optionsGraph.title,
+      text: d.name,
     };
     return optionsGraph;
   });
@@ -155,11 +171,11 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
       <div className='legend'>
         <span>
           <span className='legend-bullet legend-apc' />
-          <span className='px-7 legend-label'>Articles avec frais payés</span>
+          <span className='px-7 legend-label'>Publications avec frais payés</span>
         </span>
         <span className='px-20'>
           <span className='legend-bullet legend-r-and-p' />
-          <span className='px-7 legend-label'>Articles ouverts sous un accord lire et publier</span>
+          <span className='px-7 legend-label'>Publications ouvertes sous un accord lire et publier</span>
         </span>
       </div>
       <Container>

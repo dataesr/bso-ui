@@ -1710,6 +1710,6 @@
   "app.national-publi.apc.read-and-publish.comments": "Les accords \"R&P\", lire et publier, paient lecture et publication sans les séparer : 41,0 M€ en 2024, pour 9 366 articles ouverts. La facture combinée reste au niveau de 2022-2023. Le corpus de revues a augmenté au fil des années.",
   "app.national-publi.apc.inflation.title": "Evolution des frais unitaires médians",
   "app.national-publi.apc.inflation.comments": "De 2013 à 2025, le frais unitaire médian double en voie dorée et augmente de 37 % en voie hybride, contre 21 % pour les prix à la consommation.",
-  "app.national-publi.apc.fields.title": "Evolution des frais et accors R&P par domaine",
+  "app.national-publi.apc.fields.title": "Evolution des frais et accords R&P par discipline",
   "app.national-publi.apc.fields.comments": "De 2013 à 2025, les articles avec frais ou ouverts sous accord passent de 21 à 55 % des documents en sciences de la vie, de 1 à 15 % en sciences humaines et sociales."
 }

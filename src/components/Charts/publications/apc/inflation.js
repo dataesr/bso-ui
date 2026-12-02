@@ -28,14 +28,14 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
       name: 'Voie dorée',
       color: getCSSValue('--apc-orange'),
       data: [
-        100.0, 102.7, 122.3, 139.6, 131.7, 138.2, 145.1, 150.7, 159.1, 173.6, 192.8, 219.1, 217.5,
+        1133, 1164, 1386, 1582, 1492, 1566, 1644, 1707, 1803, 1967, 2184, 2482, 2464,
       ],
     },
     {
       name: 'Voie hybride',
       color: getCSSValue('--apc-blue'),
       data: [
-        100.0, 103.9, 125.7, 136.4, 135.0, 136.3, 140.5, 149.8, 152.4, 171.5, 159.1, 181.2, 186.7,
+        1802, 1873, 2265, 2458, 2432, 2456, 2532, 2700, 2747, 3091, 2867, 3266, 3365,
       ],
     },
   ];
@@ -45,7 +45,7 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
   };
   optionsGraph.yAxis = {
     ...optionsGraph.yAxis,
-    title: { text: 'Indice, 2013 = 100' },
+    title: { text: 'Prix unitaire médian (€)' },
   };
 
   useEffect(() => {
