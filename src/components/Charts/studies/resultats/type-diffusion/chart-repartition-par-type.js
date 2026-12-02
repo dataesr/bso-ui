@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import '../../../graph.scss';
 
 import { Radio, RadioGroup } from '@dataesr/react-dsfr';
@@ -30,7 +31,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ hasFooter, hasComments, domain, id, studyType }) {
+function Chart({ domain = 'health', hasComments = true, hasFooter = true, id = 'resultats.type-diffusion.chart-repartition-par-type', studyType = 'Interventional' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [chartComments, setChartComments] = useState('');
@@ -144,14 +145,6 @@ function Chart({ hasFooter, hasComments, domain, id, studyType }) {
     </ChartWrapper>
   );
 }
-
-Chart.defaultProps = {
-  domain: 'health',
-  hasComments: true,
-  hasFooter: true,
-  id: 'resultats.type-diffusion.chart-repartition-par-type',
-  studyType: 'Interventional',
-};
 
 Chart.propTypes = {
   domain: PropTypes.oneOf(domains),

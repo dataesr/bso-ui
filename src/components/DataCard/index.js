@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Button, Card, CardDescription } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -7,13 +8,13 @@ import Loader from '../Loader';
 import Gauge from './Gauge';
 
 function DataCard({
-  background,
-  sentence,
-  buttonLabel,
-  buttonHref,
-  value,
-  isPercentage,
-  nbGaugePosition,
+  background = 'green',
+  buttonHref = '',
+  buttonLabel = '',
+  isPercentage = false,
+  nbGaugePosition = '66',
+  sentence = '',
+  value = 0,
 }) {
   const navigate = useNavigate();
 
@@ -55,18 +56,7 @@ function DataCard({
   );
 }
 
-DataCard.defaultProps = {
-  buttonLabel: '',
-  value: 0,
-  sentence: '',
-  isPercentage: false,
-  background: 'green',
-  buttonHref: '',
-  nbGaugePosition: '66',
-};
-
 DataCard.propTypes = {
-  sentence: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
   background: PropTypes.oneOf([
     'yellow',
     'pink',
@@ -75,11 +65,12 @@ DataCard.propTypes = {
     'brown',
     'blue',
   ]),
-  isPercentage: PropTypes.bool,
   buttonHref: PropTypes.string,
-  nbGaugePosition: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   buttonLabel: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
+  isPercentage: PropTypes.bool,
+  nbGaugePosition: PropTypes.string,
+  sentence: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
 };
 
 export default DataCard;

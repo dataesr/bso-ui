@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Col } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
@@ -58,12 +59,12 @@ const fetchInfos = {
 };
 
 function TodayNumbersItem({
-  iconName,
-  iconColor,
-  intlSubTitle,
   backgroundColorClass,
+  domain = '',
+  iconColor,
+  iconName,
+  intlSubTitle,
   itemKey,
-  domain,
 }) {
   const [todayData, setTodayData] = useState({});
   const { lastObservationSnap } = useGlobals();
@@ -120,18 +121,12 @@ function TodayNumbersItem({
   );
 }
 
-TodayNumbersItem.defaultProps = {
-  todayData: { publicationCount: '' },
-  domain: '',
-};
-
 TodayNumbersItem.propTypes = {
   backgroundColorClass: PropTypes.string.isRequired,
-  todayData: PropTypes.shape({ publicationCount: PropTypes.string }),
-  intlSubTitle: PropTypes.string.isRequired,
   domain: PropTypes.oneOf(domains),
   iconColor: PropTypes.string.isRequired,
-  itemKey: PropTypes.string.isRequired,
   iconName: PropTypes.string.isRequired,
+  intlSubTitle: PropTypes.string.isRequired,
+  itemKey: PropTypes.string.isRequired,
 };
 export default TodayNumbersItem;

@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 /* eslint-disable no-param-reassign */
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -63,10 +64,6 @@ GlossaryFormattedMessage.propTypes = {
   glossaryKeys: PropTypes.arrayOf(PropTypes.string).isRequired,
   intlKey: PropTypes.string.isRequired,
   values: PropTypes.object,
-};
-GlossaryFormattedMessage.defaultProps = {
-  ctas: [],
-  values: {},
 };
 
 export default GlossaryFormattedMessage;

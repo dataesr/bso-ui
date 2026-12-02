@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Col, Container, Row } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -15,7 +16,7 @@ import useFetch from '../../utils/Hooks/useFetch';
 import useGlobals from '../../utils/Hooks/useGetGlobals';
 import DataCard from '../DataCard';
 
-export default function DataCardSection({ domain, lang }) {
+export default function DataCardSection({ domain = '', lang }) {
   const intl = useIntl();
   const [diamondPublicationRate, setDiamonPublicationRate] = useState(null);
   const [documentsByTypesByOA, setDocumentsByTypesByOA] = useState(null);
@@ -323,10 +324,6 @@ export default function DataCardSection({ domain, lang }) {
     </Container>
   );
 }
-
-DataCardSection.defaultProps = {
-  domain: '',
-};
 
 DataCardSection.propTypes = {
   domain: PropTypes.oneOf(domains),

@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import '../../../graph.scss';
 
 import Highcharts from 'highcharts';
@@ -23,7 +24,7 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-function Chart({ hasFooter, hasComments, domain, id, studyType }) {
+function Chart({ domain = 'health', hasComments = true, hasFooter = true, id = 'promoteurs.impact.chart-repartition', studyType = 'Interventional' }) {
   const chartRef = useRef();
   const intl = useIntl();
   const [chartComments, setChartComments] = useState('');
@@ -67,18 +68,11 @@ function Chart({ hasFooter, hasComments, domain, id, studyType }) {
   );
 }
 
-Chart.defaultProps = {
-  hasFooter: true,
-  hasComments: true,
-  domain: 'health',
-  studyType: 'Interventional',
-  id: 'promoteurs.impact.chart-repartition',
-};
 Chart.propTypes = {
-  hasFooter: PropTypes.bool,
-  hasComments: PropTypes.bool,
-  id: PropTypes.oneOf(graphIds),
   domain: PropTypes.oneOf(domains),
+  hasComments: PropTypes.bool,
+  hasFooter: PropTypes.bool,
+  id: PropTypes.oneOf(graphIds),
   studyType: PropTypes.oneOf(studiesTypes),
 };
 

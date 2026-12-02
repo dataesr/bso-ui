@@ -1,8 +1,8 @@
+/* eslint-disable react/require-default-props */
 import PropTypes from 'prop-types';
-import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
-function GlossaryEntry({ intlKey, glossaryKey, defaultMessage }) {
+function GlossaryEntry({ defaultMessage = '?', glossaryKey, intlKey }) {
   return (
     <span className='glossary-entry' data-glossary-key={glossaryKey}>
       <FormattedMessage id={intlKey} defaultMessage={defaultMessage} />
@@ -10,9 +10,6 @@ function GlossaryEntry({ intlKey, glossaryKey, defaultMessage }) {
   );
 }
 
-GlossaryEntry.defaultProps = {
-  defaultMessage: '?',
-};
 GlossaryEntry.propTypes = {
   defaultMessage: PropTypes.string,
   glossaryKey: PropTypes.string.isRequired,

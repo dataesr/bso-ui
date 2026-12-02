@@ -1,8 +1,7 @@
 import { Col, Container, Row } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
-import React from 'react';
 
-function WrapperCol({ active, columns, container, children, gutters }) {
+function WrapperCol({ active = true, children, columns, container = true, gutters = true }) {
   let composition = children;
   if (active) {
     composition = (
@@ -20,18 +19,12 @@ function WrapperCol({ active, columns, container, children, gutters }) {
   return composition;
 }
 
-WrapperCol.defaultProps = {
-  active: true,
-  container: true,
-  gutters: true,
-};
-
 WrapperCol.propTypes = {
-  children: PropTypes.arrayOf(PropTypes.element).isRequired,
-  gutters: PropTypes.bool,
   active: PropTypes.bool,
-  container: PropTypes.bool,
+  children: PropTypes.arrayOf(PropTypes.element).isRequired,
   columns: PropTypes.string.isRequired,
+  container: PropTypes.bool,
+  gutters: PropTypes.bool,
 };
 
 export default WrapperCol;

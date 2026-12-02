@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Card, CardDescription } from '@dataesr/react-dsfr';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
@@ -8,14 +9,14 @@ import useLang from '../../utils/Hooks/useLang';
 import Loader from '../Loader';
 
 function InfoCard({
-  title,
-  subTitle,
-  bodyClassName,
+  bodyClassName = 'bg-white',
+  cardClassNames = '',
   data1,
-  data2,
+  data2 = '',
   icon,
-  small,
-  cardClassNames,
+  small = false,
+  subTitle = null,
+  title = null,
 }) {
   const { lang } = useLang();
 
@@ -52,27 +53,19 @@ function InfoCard({
   );
 }
 
-InfoCard.defaultProps = {
-  data2: '',
-  cardClassNames: '',
-  title: null,
-  small: false,
-  subTitle: null,
-  bodyClassName: 'bg-white',
-};
 InfoCard.propTypes = {
   bodyClassName: PropTypes.string,
-  title: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-  subTitle: PropTypes.element,
+  cardClassNames: PropTypes.string,
   data1: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.number,
     PropTypes.element,
   ]).isRequired,
   data2: PropTypes.string,
-  cardClassNames: PropTypes.string,
-  small: PropTypes.bool,
   icon: PropTypes.element.isRequired,
+  small: PropTypes.bool,
+  subTitle: PropTypes.element,
+  title: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 };
 
 export default InfoCard;

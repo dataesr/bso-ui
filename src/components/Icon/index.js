@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 // https://codesandbox.io/s/serene-beaver-hi5wo?file=/src/Icon.js
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
@@ -12,7 +13,8 @@ import { getCSSValue, setCSSProperty } from '../../utils/helpers';
  * @returns {JSX.Element}
  * @constructor
  */
-function Icon({ name, color1, color2, ...rest }) {
+
+function Icon({ color1 = 'blue-dark-125', color2 = 'blue-dark-125', name, ...rest }) {
   const [iconModule, setIconModule] = useState();
   useEffect(() => {
     import(
@@ -44,14 +46,9 @@ function Icon({ name, color1, color2, ...rest }) {
   return <div className={`${name}`}>{renderIcon()}</div>;
 }
 
-Icon.defaultProps = {
-  color1: 'blue-dark-125',
-  color2: 'blue-dark-125',
-};
-
 Icon.propTypes = {
-  name: PropTypes.string.isRequired,
   color1: PropTypes.string,
   color2: PropTypes.string,
+  name: PropTypes.string.isRequired,
 };
 export default Icon;

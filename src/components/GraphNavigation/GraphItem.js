@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import { Link as DSLink, SideMenuItem } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
 import { useEffect, useRef } from 'react';
@@ -9,7 +10,7 @@ import useViewport from '../../utils/Hooks/useViewport';
 import GraphNavigationLink from './GraphNavigationLink';
 import GraphTabSubItem from './GraphTabSubItem';
 
-function GraphItem({ isDisplayed, links, mainLabel, paths }) {
+function GraphItem({ isDisplayed = null, links, mainLabel, paths }) {
   const { pathname, search } = useLocation();
   const { mobile, tablet, desktop } = useViewport();
   const viewPort = useRef('desktop');
@@ -92,11 +93,6 @@ function GraphItem({ isDisplayed, links, mainLabel, paths }) {
     </>
   );
 }
-
-GraphItem.defaultProps = {
-  isDisplayed: null,
-  __TYPE: 'GraphItem',
-};
 
 GraphItem.propTypes = {
   isDisplayed: PropTypes.bool,

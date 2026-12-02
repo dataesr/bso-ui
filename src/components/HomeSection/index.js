@@ -1,3 +1,4 @@
+/* eslint-disable react/require-default-props */
 import {
   Col,
   Container,
@@ -10,12 +11,12 @@ import { FormattedMessage } from 'react-intl';
 import { Link } from 'react-router-dom';
 
 function HomeSection({
-  title,
-  introText,
-  link,
   children,
-  isDisplayed,
-  hasBeta,
+  hasBeta = false,
+  introText,
+  isDisplayed = null,
+  link,
+  title,
 }) {
   if (isDisplayed || isDisplayed == null) {
     return (
@@ -53,11 +54,6 @@ function HomeSection({
     );
   }
 }
-
-HomeSection.defaultProps = {
-  hasBeta: false,
-  isDisplayed: null,
-};
 
 HomeSection.propTypes = {
   children: PropTypes.element.isRequired,
