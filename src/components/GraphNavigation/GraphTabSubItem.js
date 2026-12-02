@@ -1,11 +1,10 @@
 import { Icon } from '@dataesr/react-dsfr';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import React from 'react';
 
 import useGraphNavigation from '../../utils/Hooks/useGraphNavigation';
 
-function GraphTabSubItem({ label, activeTab, children }) {
+function GraphTabSubItem({ activeTab, children, label }) {
   const { openedTab, openTab } = useGraphNavigation();
   const open = openedTab === label;
 
@@ -35,9 +34,9 @@ function GraphTabSubItem({ label, activeTab, children }) {
 }
 
 GraphTabSubItem.propTypes = {
-  label: PropTypes.string.isRequired,
   activeTab: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
+  label: PropTypes.string.isRequired,
 };
 
 export default GraphTabSubItem;

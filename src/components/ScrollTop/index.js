@@ -1,5 +1,4 @@
 import { Button, Icon as DSIcon } from '@dataesr/react-dsfr';
-import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import useScroll from '../../utils/Hooks/useScroll';

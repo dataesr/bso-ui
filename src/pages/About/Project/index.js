@@ -1,5 +1,4 @@
 import { Col, Container, Row } from '@dataesr/react-dsfr';
-import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import CardLogo from '../../../components/CardLogo';
@@ -7,6 +6,7 @@ import useLang from '../../../utils/Hooks/useLang';
 
 function Project() {
   const { lang } = useLang();
+
   return (
     <div>
       <Container>

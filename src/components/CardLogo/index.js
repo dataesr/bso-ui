@@ -2,7 +2,6 @@ import './style.scss';
 
 import { Card, CardDescription, Link as DSLink } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
-import React from 'react';
 
 function CardLogo({ img, alt, href, noMargin }) {
   let className = 'm-auto w-100';

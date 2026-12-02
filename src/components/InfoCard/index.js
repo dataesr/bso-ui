@@ -2,7 +2,6 @@
 import { Card, CardDescription } from '@dataesr/react-dsfr';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
-import React from 'react';
 
 import { formatNumberByLang } from '../../utils/helpers';
 import useLang from '../../utils/Hooks/useLang';

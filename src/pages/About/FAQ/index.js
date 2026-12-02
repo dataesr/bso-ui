@@ -5,7 +5,6 @@ import {
   Container,
   Row,
 } from '@dataesr/react-dsfr';
-import React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useSearchParams } from 'react-router-dom';
 import { v4 as uuidv4 } from 'uuid';

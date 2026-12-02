@@ -1,6 +1,5 @@
 import { Col, Row } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
-import React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useLocation } from 'react-router-dom';
 

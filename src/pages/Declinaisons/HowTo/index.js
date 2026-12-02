@@ -6,7 +6,6 @@ import {
   Icon as DSIcon,
   Row,
 } from '@dataesr/react-dsfr';
-import React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { useLocation } from 'react-router-dom';
 

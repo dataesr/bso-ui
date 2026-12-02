@@ -20,7 +20,6 @@ import useGetData from './get-data';
 HCExporting(Highcharts);
 HCExportingData(Highcharts);
 
-// TODO remove publi studyType from id
 function Chart({
   domain = '',
   hasComments = true,

@@ -1,7 +1,6 @@
 /* eslint-disable react/require-default-props */
 import { Button, Card, CardDescription } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import Loader from '../Loader';

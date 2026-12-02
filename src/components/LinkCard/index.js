@@ -5,10 +5,9 @@ import {
   Link as DSLink,
 } from '@dataesr/react-dsfr';
 import PropTypes from 'prop-types';
-import React from 'react';
 import { FormattedMessage } from 'react-intl';
 
-function LinkCard({ title, linkUrl, icon }) {
+function LinkCard({ icon, linkUrl, title }) {
   return (
     <Card
       bodyClassName='bso-link-card bg-white'
