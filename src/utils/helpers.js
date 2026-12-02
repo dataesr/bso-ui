@@ -213,7 +213,8 @@ export function withContext(id, domain, studyType) {
  * @param {string[]} otherSources
  * @returns {string}
  */
-export function getSource(id, otherSources = []) {
+export function getSources(id, otherSources = []) {
+  console.log(id);
   const sources = [];
   if (id.includes('repositories.datasets')) {
     sources.push('Datacite');
@@ -273,6 +274,9 @@ export function getSource(id, otherSources = []) {
   }
   if (id.includes('other.policy.open-science-policy')) {
     sources.push('MESRE DGESIP/DGRI - SIES - Enquête sur les moyens consacrés à la R&D');
+  }
+  if (id.includes('publi.apc.')) {
+    sources.push('SIRIS Academic');
   }
   sources.push('MESRE');
   sources.push(...otherSources);

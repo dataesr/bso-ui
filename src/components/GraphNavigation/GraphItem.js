@@ -60,9 +60,9 @@ function GraphItem({ isDisplayed, links, mainLabel, paths }) {
             (link) => link
               && (link.isDisplayed === undefined || link.isDisplayed) && (
               <DSLink
-                key={uuidv4()}
-                className='no-border'
                 as={<Link to={getUrl(link.href[lang], search)} />}
+                className='no-border'
+                key={uuidv4()}
               >
                 <div className='color-white fs-14-24 pb-8'>{link.label}</div>
               </DSLink>
@@ -72,16 +72,16 @@ function GraphItem({ isDisplayed, links, mainLabel, paths }) {
       )}
       {(desktop || tablet) && (isDisplayed || isDisplayed == null) && (
         <GraphTabSubItem
+          activeTab={paths.indexOf(`${pathname}`) > -1}
           key={uuidv4()}
           label={mainLabel}
-          activeTab={paths.indexOf(`${pathname}`) > -1}
         >
           {links.map(
             (link, index) => link
               && (link.isDisplayed === undefined || link.isDisplayed) && (
               <GraphNavigationLink
-                key={uuidv4()}
                 href={getUrl(link.href[lang], search)}
+                key={uuidv4()}
                 label={link.label}
                 hasHr={index === 0}
               />

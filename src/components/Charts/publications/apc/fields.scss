@@ -1,0 +1,29 @@
+.legend {
+  .legend-bullet {
+    border-radius: 6px;
+    display: inline-block;
+    height: 12px;
+    width: 12px;
+  }
+
+  .legend-apc {
+    background-color: var(--apc-orange);
+  }
+
+  .legend-r-and-p {
+    background-color: var(--apc-blue);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--apc-orange) 0,
+      var(--apc-orange) 2.5px,
+      transparent 2.5px,
+      transparent 7.07px
+    );
+  }
+
+  .legend-label {
+    color: #333;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+}

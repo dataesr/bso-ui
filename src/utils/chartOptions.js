@@ -3,7 +3,7 @@ import {
   cleanNumber,
   getCSSValue,
   getPercentageYAxis,
-  getSource,
+  getSources,
   getURLSearchParams,
   withtStudyType,
 } from './helpers';
@@ -54,7 +54,7 @@ export function getGraphOptions({ id, intl, studyType = '', dataTitle = {} }) {
     .replaceAll('((commentsName))', commentsName) : false;
   const xAxis = intl.formatMessage({ id: `${id}.xAxis`, defaultMessage: ' ' });
   const yAxis = intl.formatMessage({ id: `${id}.yAxis`, defaultMessage: ' ' });
-  const source = getSource(id, [localSource || name]);
+  const sources = getSources(id, [localSource || name]);
   const title = intl.formatMessage(
     { id: `${titleId}.title`, defaultMessage: ' ' },
     dataTitle,
@@ -136,7 +136,7 @@ export function getGraphOptions({ id, intl, studyType = '', dataTitle = {} }) {
           text: intl
             .formatMessage({ id: 'app.credit' })
             .concat(', Sources : ')
-            .concat(source),
+            .concat(sources),
         },
         title: {
           text: title,

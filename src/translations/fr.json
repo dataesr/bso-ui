@@ -1701,5 +1701,15 @@
   "app.health-interventional.sponsors-families.espic.title": "Établissements de santé privés d'intérêt collectif (ESPIC)",
   "app.health-interventional.by-sponsor": "Pour un promoteur",
   "app.health-interventional.by-sponsor.title": "Pour un promoteur",
-  "app.publi.apc": "Frais de publication"
+  "app.publi.apc": "Frais de publication",
+  "app.public.apc.general.title": "Général",
+  "app.public.apc.general.description": "Etude menée en 2026 par <cta0>SIRIS academic</cta0> afin de mesurer les APC.",
+  "app.national-publi.apc.evolution.title": "Evolution des frais de publication",
+  "app.national-publi.apc.evolution.comments": "Ce graphique ne montre pas les APC qui sont intégrés dans les accords R&P.",
+  "app.national-publi.apc.read-and-publish.title": "Lire et publier",
+  "app.national-publi.apc.read-and-publish.comments": "Les accords \"R&P\", lire et publier, paient lecture et publication sans les séparer : 41,0 M€ en 2024, pour 9 366 articles ouverts. La facture combinée reste au niveau de 2022-2023. Le corpus de revues a augmenté au fil des années.",
+  "app.national-publi.apc.inflation.title": "Evolution des frais unitaires médians",
+  "app.national-publi.apc.inflation.comments": "De 2013 à 2025, le frais unitaire médian double en voie dorée et augmente de 37 % en voie hybride, contre 21 % pour les prix à la consommation.",
+  "app.national-publi.apc.fields.title": "Evolution des frais et accors R&P par domaine",
+  "app.national-publi.apc.fields.comments": "De 2013 à 2025, les articles avec frais ou ouverts sous accord passent de 21 à 55 % des documents en sciences de la vie, de 1 à 15 % en sciences humaines et sociales."
 }

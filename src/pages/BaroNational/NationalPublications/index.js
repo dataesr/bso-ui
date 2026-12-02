@@ -144,36 +144,36 @@ export default function NationalPublications() {
             >
               <GraphContent>
                 <QuestionSection
-                  intlKey='app.national-publi.general.dynamique-ouverture'
-                  glossaryKeys={['embargo', 'barriere-mobile']}
-                  backgroundColor={blueSoft50}
                   anchorId='general.dynamique-ouverture'
+                  backgroundColor={blueSoft50}
+                  glossaryKeys={['embargo', 'barriere-mobile']}
+                  intlKey='app.national-publi.general.dynamique-ouverture'
                 >
                   <BSOChart id='publi.general.dynamique-ouverture.chart-taux-ouverture' />
                   <BSOChart id='publi.general.dynamique-ouverture.chart-evolution-proportion' />
                 </QuestionSection>
                 <QuestionSection
-                  intlKey='app.national-publi.general.voies-ouverture'
-                  glossaryKeys={['archive-ouverte']}
-                  backgroundColor={blueSoft25}
                   anchorId='general.voies-ouverture'
+                  backgroundColor={blueSoft25}
+                  glossaryKeys={['archive-ouverte']}
+                  intlKey='app.national-publi.general.voies-ouverture'
                 >
                   <BSOChart id='publi.general.voies-ouverture.chart-repartition-publications' />
                   <BSOChart id='publi.general.voies-ouverture.chart-repartition-taux' />
                 </QuestionSection>
                 <QuestionSection
-                  intlKey='app.national-publi.general.genres-ouverture'
-                  backgroundColor={blueSoft50}
                   anchorId='general.genres-ouverture'
+                  backgroundColor={blueSoft50}
                   glossaryKeys={['preprints']}
+                  intlKey='app.national-publi.general.genres-ouverture'
                 >
                   <BSOChart id='publi.general.genres-ouverture.chart-repartition-genres' />
                   <BSOChart id='publi.general.genres-ouverture.chart-evolution-proportion' />
                 </QuestionSection>
                 <QuestionSection
-                  intlKey='app.national-publi.general.langues-ouverture'
-                  backgroundColor={blueSoft25}
                   anchorId='general.langues-ouverture'
+                  backgroundColor={blueSoft25}
+                  intlKey='app.national-publi.general.langues-ouverture'
                 >
                   <BSOChart id='publi.general.langues-ouverture.chart-repartition-publications' />
                   <BSOChart
@@ -195,9 +195,9 @@ export default function NationalPublications() {
                   />
                 </QuestionSection>
                 <QuestionSection
-                  intlKey='app.national-publi.general.lpr'
-                  backgroundColor={blueSoft25}
                   anchorId='general.lpr'
+                  backgroundColor={blueSoft25}
+                  intlKey='app.national-publi.general.lpr'
                 >
                   <BSOChart id='publi.general.dynamique-ouverture.chart-taux-ouverture-article' />
                   <BSOChart
@@ -246,19 +246,19 @@ export default function NationalPublications() {
             >
               <GraphContent>
                 <QuestionSection
-                  intlKey='app.national-publi.disciplines.dynamique-ouverture'
-                  backgroundColor={blueSoft50}
                   anchorId='disciplines.dynamique-ouverture'
+                  backgroundColor={blueSoft50}
+                  intlKey='app.national-publi.disciplines.dynamique-ouverture'
                 >
                   <BSOChart id='publi.disciplines.dynamique-ouverture.chart-taux-ouverture' />
                   <BSOChart id='publi.disciplines.dynamique-ouverture.chart-evolution-taux-ouverture' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.disciplines.voies-ouverture'
-                  glossaryKeys={['archive-ouverte', 'pmc']}
-                  backgroundColor={blueSoft50}
                   anchorId='disciplines.voies-ouverture'
+                  backgroundColor={blueSoft50}
+                  glossaryKeys={['archive-ouverte', 'pmc']}
+                  intlKey='app.national-publi.disciplines.voies-ouverture'
                 >
                   <BSOChart id='publi.disciplines.voies-ouverture.chart-repartition-publications' />
                   <BSOChart id='publi.publishers.type-ouverture.chart-by-classifications' />
@@ -339,16 +339,17 @@ export default function NationalPublications() {
             >
               <GraphContent>
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.dynamique-ouverture'
-                  backgroundColor={blueSoft50}
                   anchorId='publishers.dynamique-ouverture'
+                  backgroundColor={blueSoft50}
+                  intlKey='app.national-publi.publishers.dynamique-ouverture'
                 >
                   <BSOChart id='publi.publishers.dynamique-ouverture.chart-taux-ouverture' />
                   <BSOChart id='publi.publishers.dynamique-ouverture.chart-evolution-proportion' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.type-ouverture'
+                  anchorId='publishers.type-ouverture'
+                  backgroundColor={blueSoft25}
                   glossaryKeys={[
                     'apc',
                     'gold-full-apc',
@@ -356,8 +357,7 @@ export default function NationalPublications() {
                     'diamond',
                     'barriere-mobile',
                   ]}
-                  backgroundColor={blueSoft25}
-                  anchorId='publishers.type-ouverture'
+                  intlKey='app.national-publi.publishers.type-ouverture'
                 >
                   <BSOChart id='publi.publishers.type-ouverture.chart-repartition-modeles' />
                   <BSOChart id='publi.publishers.type-ouverture.chart-evolution-repartition' />
@@ -365,25 +365,25 @@ export default function NationalPublications() {
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.politiques-ouverture'
+                  anchorId='publishers.politiques-ouverture'
+                  backgroundColor={blueSoft50}
                   glossaryKeys={[
                     'loi-republique-numerique',
                     'archive-ouverte',
                     'embargo',
                     'hal',
                   ]}
-                  backgroundColor={blueSoft50}
-                  anchorId='publishers.politiques-ouverture'
+                  intlKey='app.national-publi.publishers.politiques-ouverture'
                 >
                   <BSOChart id='publi.publishers.politiques-ouverture.chart-classement' />
                   <BSOChart id='publi.publishers.politiques-ouverture.chart-comparaison' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.poids-revues'
-                  glossaryKeys={['predatory', 'list-beall']}
-                  backgroundColor={blueSoft25}
                   anchorId='publishers.poids-revues'
+                  backgroundColor={blueSoft25}
+                  glossaryKeys={['predatory', 'list-beall']}
+                  intlKey='app.national-publi.publishers.poids-revues'
                 >
                   <BSOChart
                     id='publi.publishers.poids-revues.chart-repartition'
@@ -396,20 +396,20 @@ export default function NationalPublications() {
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.repartition-licences'
-                  glossaryKeys={['licence']}
-                  backgroundColor={blueSoft50}
                   anchorId='publishers.repartition-licences'
+                  backgroundColor={blueSoft50}
+                  glossaryKeys={['licence']}
+                  intlKey='app.national-publi.publishers.repartition-licences'
                 >
                   <BSOChart id='publi.publishers.repartition-licences.chart-repartition' />
                   <BSOChart id='publi.publishers.repartition-licences.chart-classement' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.publishers.couts-publication'
+                  anchorId='publishers.couts-publication'
                   backgroundColor={blueSoft25}
                   glossaryKeys={['apc', 'diamond', 'debusqapc']}
-                  anchorId='publishers.couts-publication'
+                  intlKey='app.national-publi.publishers.couts-publication'
                 >
                   <BSOChart
                     id='publi.publishers.couts-publication.chart-depenses-estimees'
@@ -479,38 +479,38 @@ export default function NationalPublications() {
             >
               <GraphContent>
                 <QuestionSection
-                  intlKey='app.national-publi.repositories.dynamique-ouverture'
-                  glossaryKeys={['archive-ouverte', 'anr', 'preprints']}
-                  backgroundColor={blueSoft50}
                   anchorId='repositories.dynamique-ouverture'
+                  backgroundColor={blueSoft50}
+                  glossaryKeys={['archive-ouverte', 'anr', 'preprints']}
+                  intlKey='app.national-publi.repositories.dynamique-ouverture'
                 >
                   <BSOChart id='publi.repositories.dynamique-ouverture.chart-taux-ouverture' />
                   <BSOChart id='publi.repositories.dynamique-ouverture.chart-evolution-proportion' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.repositories.plus-utilisees'
-                  glossaryKeys={['pmc', 'hal']}
-                  backgroundColor={blueSoft25}
                   anchorId='repositories.plus-utilisees'
+                  backgroundColor={blueSoft25}
+                  glossaryKeys={['pmc', 'hal']}
+                  intlKey='app.national-publi.repositories.plus-utilisees'
                 >
                   <BSOChart id='publi.repositories.plus-utilisees.chart-nombre-documents' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.repositories.dynamique-depot'
-                  backgroundColor={blueSoft50}
                   anchorId='repositories.dynamique-depot'
+                  backgroundColor={blueSoft50}
+                  intlKey='app.national-publi.repositories.dynamique-depot'
                   isDisplayed={!isInProduction()}
                 >
                   <BSOChart id='publi.repositories.dynamique-depot.chart-nombre-documents-depots' />
                 </QuestionSection>
 
                 <QuestionSection
-                  intlKey='app.national-publi.repositories.dynamique-hal'
-                  glossaryKeys={['hal']}
-                  backgroundColor={blueSoft25}
                   anchorId='repositories.dynamique-hal'
+                  backgroundColor={blueSoft25}
+                  glossaryKeys={['hal']}
+                  intlKey='app.national-publi.repositories.dynamique-hal'
                 >
                   <BSOChart id='publi.repositories.dynamique-hal.chart-couverture-hal' />
                 </QuestionSection>
@@ -566,8 +566,8 @@ export default function NationalPublications() {
               <GraphContent isDisplayed={!isInProduction()}>
                 <QuestionSection
                   anchorId='fundings.anr'
-                  intlKey='app.publi.navigation.fundings.anr'
                   backgroundColor={blueSoft50}
+                  intlKey='app.publi.navigation.fundings.anr'
                 >
                   <iframe
                     height='716'
@@ -601,8 +601,8 @@ export default function NationalPublications() {
 
                 <QuestionSection
                   anchorId='fundings.anses'
-                  intlKey='app.publi.navigation.fundings.anses'
                   backgroundColor={blueSoft50}
+                  intlKey='app.publi.navigation.fundings.anses'
                 >
                   <iframe
                     height='716'
@@ -636,8 +636,8 @@ export default function NationalPublications() {
 
                 <QuestionSection
                   anchorId='fundings.inca'
-                  intlKey='app.publi.navigation.fundings.inca'
                   backgroundColor={blueSoft50}
+                  intlKey='app.publi.navigation.fundings.inca'
                 >
                   <iframe
                     height='716'
@@ -693,8 +693,8 @@ export default function NationalPublications() {
               <GraphContent isDisplayed={!isInProduction()}>
                 <QuestionSection
                   anchorId='integrity.retractions'
-                  intlKey=''
                   backgroundColor={blueSoft50}
+                  intlKey=''
                 >
                   <BSOChart id='publi.others.retractions.chart-by-year' />
                   <BSOChart id='publi.others.retractions.chart-by-field' />
@@ -727,8 +727,8 @@ export default function NationalPublications() {
               <GraphContent isDisplayed={!isInProduction()}>
                 <QuestionSection
                   anchorId='to-be-decided.international-collaborations'
-                  intlKey=''
                   backgroundColor={blueSoft50}
+                  intlKey=''
                 >
                   <BSOChart id='publi.others.preprints.chart-by-year' />
                   <BSOChart id='publi.others.preprints.chart-by-field' />
@@ -744,7 +744,7 @@ export default function NationalPublications() {
 
             {/* Frais de publication */}
             <GraphItem
-              paths={['/publications/apc', '/publications/to-be-decided']}
+              paths={['/publications/apc']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.apc',
               })}
@@ -754,8 +754,8 @@ export default function NationalPublications() {
                     id: 'app.publi.navigation.go-to-page',
                   }),
                   href: {
-                    en: '/publications/apc?id=to-be-decided.international-collaborations',
-                    fr: '/publications/apc?id=to-be-decided.international-collaborations',
+                    en: '/publications/apc?id=apc.general',
+                    fr: '/publications/apc?id=apc.general',
                   },
                 },
               ]}
@@ -763,9 +763,10 @@ export default function NationalPublications() {
             >
               <GraphContent isDisplayed={!isInProduction()}>
                 <QuestionSection
-                  anchorId='to-be-decided.international-collaborations'
-                  intlKey=''
+                  anchorId='apc.general'
                   backgroundColor={blueSoft50}
+                  ctas={['https://www.sirisacademic.com/']}
+                  intlKey='app.public.apc.general'
                 >
                   <BSOChart id='publi.apc.evolution' />
                   <BSOChart id='publi.apc.read-and-publish' />

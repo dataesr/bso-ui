@@ -7,7 +7,7 @@ import { useIntl } from 'react-intl';
 import { domains, graphIds, studiesTypes } from '../../utils/constants';
 import {
   getFormattedDate,
-  getSource,
+  getSources,
   getURLSearchParams,
   withContext,
   withDomain,
@@ -62,7 +62,7 @@ function ChartWrapper({
     id: `${idWithDomain}.comments`,
     defaultMessage: 'Commentaire non rédigé',
   });
-  const source = getSource(idWithDomain, otherSources);
+  const sources = getSources(idWithDomain, otherSources);
 
   useEffect(() => {
     setHeight(chartRef?.current?.chart?.chartHeight || 600);
@@ -131,7 +131,7 @@ function ChartWrapper({
           height={height}
           onCsvButtonClick={exportChartCsv}
           onPngButtonClick={exportChartPng}
-          source={source}
+          source={sources}
           srcPath={`${id}${domain ? '/' : ''}${domain}`}
           studyType={studyType}
           title={title}
