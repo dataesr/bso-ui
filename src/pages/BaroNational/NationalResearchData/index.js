@@ -74,6 +74,7 @@ export default function NationalResearchData() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.data.general' })}
               paths={[
                 '/donnees-de-la-recherche/general',
@@ -185,6 +186,7 @@ export default function NationalResearchData() {
 
             {/* Les disciplines */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/donnees-de-la-recherche/disciplines',
                 '/research-data/fields',
@@ -285,6 +287,7 @@ export default function NationalResearchData() {
 
             {/* Les éditeurs */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/donnees-de-la-recherche/editeurs',
                 '/research-data/publishers',

@@ -55,6 +55,7 @@ function SantePublications() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.publi.general' })}
               paths={[
                 '/sante/publications/general',
@@ -210,6 +211,7 @@ function SantePublications() {
 
             {/* Les disciplines */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/sante/publications/disciplines',
                 '/health/publications/fields',
@@ -283,6 +285,7 @@ function SantePublications() {
 
             {/* Les éditeurs */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/sante/publications/editeurs',
                 '/health/publications/publishers',
@@ -468,6 +471,7 @@ function SantePublications() {
 
             {/* Les archives ouvertes */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/sante/publications/archives',
                 '/health/publications/repositories',
@@ -579,6 +583,7 @@ function SantePublications() {
 
             {/* Les affiliations */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={[
                 '/sante/publications/affiliations',
                 '/health/publications/affiliations',

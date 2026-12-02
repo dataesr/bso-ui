@@ -214,7 +214,6 @@ export function withContext(id, domain, studyType) {
  * @returns {string}
  */
 export function getSources(id, otherSources = []) {
-  console.log(id);
   const sources = [];
   if (id.includes('repositories.datasets')) {
     sources.push('Datacite');

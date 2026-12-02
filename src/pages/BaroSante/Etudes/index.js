@@ -57,6 +57,7 @@ function EtudesObservationnelles() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-observational.general',
                 default: 'mainLabel',
@@ -136,6 +137,7 @@ function EtudesObservationnelles() {
 
             {/* Caractéristiques */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-observational.caracteristiques',
               })}
@@ -243,6 +245,7 @@ function EtudesObservationnelles() {
 
             {/* Les promoteurs */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-observational.promoteurs',
               })}
@@ -314,6 +317,7 @@ function EtudesObservationnelles() {
 
             {/* Les resultats/publications */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-observational.resultats',
               })}

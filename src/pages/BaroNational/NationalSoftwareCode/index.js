@@ -79,6 +79,7 @@ export default function NationalSoftwareCode() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.software.general' })}
               paths={['/codes-et-logiciels/general', '/software/general']}
               links={[
@@ -159,6 +160,7 @@ export default function NationalSoftwareCode() {
 
             {/* Les disciplines */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/codes-et-logiciels/disciplines', '/software/fields']}
               mainLabel={intl.formatMessage({
                 id: 'app.software.disciplines',
@@ -231,6 +233,7 @@ export default function NationalSoftwareCode() {
             {/* Type OA */}
             {/*
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/codes-et-logiciels/oa', '/software/oa']}
               mainLabel={intl.formatMessage({
                 id: 'app.software.oa',

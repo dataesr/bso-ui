@@ -54,6 +54,7 @@ function EssaisCliniques() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.general',
               })}
@@ -200,6 +201,7 @@ function EssaisCliniques() {
 
             {/* Caractéristiques */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.caracteristiques',
               })}
@@ -327,6 +329,7 @@ function EssaisCliniques() {
 
             {/* Comparaison des promoteurs [STAGING] */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.promoteurs',
               })}
@@ -403,6 +406,7 @@ function EssaisCliniques() {
 
             {/* La communication des résultats */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.resultats',
               })}
@@ -524,6 +528,7 @@ function EssaisCliniques() {
 
             {/* Médicaments [STAGING] */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.navigation.drug',
                 defaultMessage: 'Clinical trials on drug',
@@ -590,6 +595,7 @@ function EssaisCliniques() {
 
             {/* Vue par promoteur */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({
                 id: 'app.health-interventional.by-sponsor',
                 defaultMessage: 'Vue par sponsor',

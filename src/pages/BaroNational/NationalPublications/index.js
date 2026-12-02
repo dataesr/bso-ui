@@ -74,6 +74,7 @@ export default function NationalPublications() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.publi.general' })}
               paths={['/publications/general']}
               links={[
@@ -210,6 +211,7 @@ export default function NationalPublications() {
 
             {/* Disciplines */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/disciplines', '/publications/fields']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.disciplines',
@@ -269,6 +271,7 @@ export default function NationalPublications() {
 
             {/* Editeurs */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/editeurs', '/publications/publishers']}
               mainLabel={intl.formatMessage({ id: 'app.publi.editeurs' })}
               links={[
@@ -426,6 +429,7 @@ export default function NationalPublications() {
 
             {/* Archives ouvertes */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/archives', '/publications/repositories']}
               mainLabel={intl.formatMessage({ id: 'app.publi.archives' })}
               links={[
@@ -519,6 +523,7 @@ export default function NationalPublications() {
 
             {/* Financements */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/financements', '/publications/fundings']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.fundings',
@@ -673,6 +678,7 @@ export default function NationalPublications() {
 
             {/* Integrité */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/integrite', '/publications/integrity']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.integrity',
@@ -707,6 +713,7 @@ export default function NationalPublications() {
 
             {/* A décider */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/a-decider', '/publications/to-be-decided']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.to-be-decided',
@@ -744,6 +751,7 @@ export default function NationalPublications() {
 
             {/* Frais de publication */}
             <GraphItem
+              __TYPE='GraphItem'
               paths={['/publications/apc']}
               mainLabel={intl.formatMessage({
                 id: 'app.publi.apc',

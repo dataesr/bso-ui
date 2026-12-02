@@ -68,6 +68,7 @@ export default function NationalThesis() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.thesis.general' })}
               paths={['/theses-de-doctorat/general', '/thesis/general']}
               links={[

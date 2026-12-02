@@ -103,6 +103,7 @@ function Publishing() {
           <GraphNavigation mobileTitleIntl={mobileButtonLabel[lang][pathname]}>
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.publi.general' })}
               paths={['/publishing/general', '/edition/general']}
               links={[
@@ -183,6 +184,7 @@ function Publishing() {
 
             {/* Publications - Les publications dans les revues scientifiques françaises */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.publishing.publications' })}
               paths={['/publishing/publications', '/edition/publications']}
               links={[
@@ -286,6 +288,7 @@ function Publishing() {
 
             {/* Journals - Les revues */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.publishing.journals' })}
               paths={['/publishing/journals', '/edition/revues']}
               links={[

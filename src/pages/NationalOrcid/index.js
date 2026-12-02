@@ -84,6 +84,7 @@ export default function NationalOrcid() {
           >
             {/* Général */}
             <GraphItem
+              __TYPE='GraphItem'
               mainLabel={intl.formatMessage({ id: 'app.orcid.general' })}
               paths={['/orcid/general']}
               links={[
@@ -162,6 +163,7 @@ export default function NationalOrcid() {
             </GraphItem>
             {/* Référentiels */}
             <GraphItem
+              __TYPE='GraphItem'
               isDisplayed={!isInProduction()}
               mainLabel={intl.formatMessage({ id: 'app.orcid.referentiels' })}
               paths={['/orcid/referentiels']}

@@ -10,7 +10,8 @@ import useViewport from '../../utils/Hooks/useViewport';
 import GraphNavigationLink from './GraphNavigationLink';
 import GraphTabSubItem from './GraphTabSubItem';
 
-function GraphItem({ isDisplayed = null, links, mainLabel, paths }) {
+// eslint-disable-next-line no-unused-vars
+function GraphItem({ isDisplayed = null, links, mainLabel, paths, __TYPE = 'GraphItem' }) {
   const { pathname, search } = useLocation();
   const { mobile, tablet, desktop } = useViewport();
   const viewPort = useRef('desktop');
