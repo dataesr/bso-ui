@@ -875,6 +875,11 @@ export const chartOptions = {
   'publi.general.dynamique-ouverture.chart-taux-ouverture': {
     getOptions: (id, intl, data) => {
       const options = getGraphOptions({ id, intl });
+      const highlightedYear = '2025';
+      const isHighlightedYear = (name) => String(name).substring(0, 4) === highlightedYear;
+      const highlightedIndex = (data?.series?.[0]?.data || []).findIndex(
+        (point) => isHighlightedYear(point.name),
+      );
       options.chart.type = 'bar';
       options.legend.title.text = '';
       options.yAxis = {
@@ -897,7 +902,7 @@ export const chartOptions = {
             enabled: true,
             formatter() {
               return `${this.point.y.toFixed(0)} %${
-                this.point.x === 0 ? ' *' : ''
+                isHighlightedYear(this.point.name) ? ' *' : ''
               }`;
             },
             style: {
@@ -919,14 +924,17 @@ export const chartOptions = {
             fontWeight: 'bold',
           },
         },
-        plotLines: [
-          {
-            color: getCSSValue('--g-800'),
-            dashStyle: 'ShortDash',
-            value: 0.5,
-            width: 1,
-          },
-        ],
+        plotLines:
+          highlightedIndex === -1
+            ? []
+            : [highlightedIndex - 0.5, highlightedIndex + 0.5].map(
+              (value) => ({
+                color: getCSSValue('--g-800'),
+                dashStyle: 'ShortDash',
+                value,
+                width: 1,
+              }),
+            ),
       };
       options.series = data?.series;
       options.exporting.csv = {
