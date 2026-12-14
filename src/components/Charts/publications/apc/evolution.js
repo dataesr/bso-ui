@@ -24,6 +24,17 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
   const idWithDomain = withDomain(id, domain);
   const optionsGraph = getGraphOptions({ id, intl });
   optionsGraph.legend = { enabled: false };
+  optionsGraph.plotOptions = {
+    ...optionsGraph.plotOptions,
+    series: {
+      stacking: 'normal',
+      dataLabels: {
+        color: 'black',
+        enabled: true,
+        format: '{y} M€',
+      },
+    },
+  };
   optionsGraph.series = [
     {
       name: 'Frais de publication',

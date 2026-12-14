@@ -34,10 +34,11 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
     series: {
       stacking: 'normal',
       dataLabels: {
-        enabled: true,
         backgroundColor: '#ffffff',
         borderRadius: 3,
         borderWidth: 0,
+        enabled: true,
+        format: '{y} M€',
         padding: 3,
         style: {
           color: getCSSValue('--apc-blue'),
@@ -91,7 +92,10 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
   };
   optionsGraph.yAxis = {
     ...optionsGraph.yAxis,
-    stackLabels: { enabled: true },
+    stackLabels: {
+      enabled: true,
+      format: '{total} M€',
+    },
     title: { text: 'M€ courants' },
   };
 

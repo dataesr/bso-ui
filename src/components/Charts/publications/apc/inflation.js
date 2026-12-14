@@ -23,6 +23,17 @@ function Chart({ domain = '', hasComments = true, hasFooter = true, id = 'publi.
   const [chartComments, setChartComments] = useState('');
   const idWithDomain = withDomain(id, domain);
   const optionsGraph = getGraphOptions({ id, intl });
+  optionsGraph.plotOptions = {
+    ...optionsGraph.plotOptions,
+    series: {
+      stacking: 'normal',
+      dataLabels: {
+        color: 'black',
+        enabled: true,
+        format: '{y} €',
+      },
+    },
+  };
   optionsGraph.series = [
     {
       name: 'Voie dorée',
