@@ -30,14 +30,15 @@ function Studio() {
   const [displayComment, setDisplayComment] = useState(true);
   const [displayFooter, setDisplayFooter] = useState(true);
   const [displayTitle, setDisplayTitle] = useState(false);
-  const [endYear, setEndYear] = useState();
+  const [endYear, setEndYear] = useState('latest');
   const [endYearThesis, setEndYearThesis] = useState();
   const [lang, setLang] = useState('fr');
+  const [latestObservationYear, setLatestObservationYear] = useState();
   const [object, setObject] = useState('publi');
   const [observationYearFirst, setObservationYearFirst] = useState(
     `${START_OBSERVATION_YEAR}`,
   );
-  const [observationYearLast, setObservationYearLast] = useState();
+  const [observationYearLast, setObservationYearLast] = useState('latest');
   const [observationYearThesisLast, setObservationYearThesisLast] = useState();
   const [observationYears, setObservationYears] = useState([]);
   const [publicationYears, setPublicationYears] = useState([]);
@@ -51,7 +52,7 @@ function Studio() {
         ? process.env.REACT_APP_LAST_OBSERVATION
         : lastObservationSnap,
     );
-    setObservationYearLast(lastObservationYearTmp);
+    setLatestObservationYear(lastObservationYearTmp);
     if (lastObservationYearTmp) {
       const observationYearsTmp = [
         ...Array(
@@ -92,7 +93,6 @@ function Studio() {
         value: 'latest',
       });
       setDatasetsYears(repositoriesYearsTmp);
-      setEndYear(publicationYearsTmp[publicationYearsTmp.length - 2].value);
     }
     const lastObservationYearThesisTmp = getObservationLabel(
       lastObservationSnapThesis > process.env.REACT_APP_LAST_OBSERVATION_THESIS
@@ -128,8 +128,14 @@ function Studio() {
   const values = {
     archiveTitle: '',
     commentsName,
-    observationYear: observationYearLast,
-    publicationYear: endYear,
+    observationYear:
+      observationYearLast === 'latest'
+        ? latestObservationYear
+        : observationYearLast,
+    publicationYear:
+      endYear === 'latest' && latestObservationYear
+        ? `${Number(latestObservationYear) - 1}`
+        : endYear,
     publisherTitle: '',
   };
 
