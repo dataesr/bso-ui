@@ -1,5 +1,6 @@
 import Axios from 'axios';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import { ES_API_URL_JOURNALS, HEADERS } from '../../../../config/config';
 import getFetchOptions from '../../../../utils/chartFetchOptions';
@@ -9,6 +10,7 @@ function useGetData() {
   const [data, setData] = useState({});
   const [isError, setError] = useState(false);
   const [isLoading, setLoading] = useState(true);
+  const intl = useIntl();
 
   useEffect(() => {
     async function getData() {
@@ -22,7 +24,7 @@ function useGetData() {
         categories.forEach((category) => {
           presence.push({
             percent: ((aggregations?.[category]?.buckets?.find((item) => item.key === 1)?.doc_count ?? 0) / total) * 100,
-            source: category,
+            source: intl.formatMessage({ id: `app.language.${category}` }),
             y: aggregations?.[category]?.buckets?.find((item) => item.key === 1)?.doc_count ?? 0,
           });
         });

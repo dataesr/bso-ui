@@ -178,6 +178,7 @@ function Publishing() {
                     title='publi.general.dynamique-ouverture.chart-taux-ouverture'
                     width='100%'
                   />
+                  <BSOChart id='publi.general.langues.chart-publications-by-year' />
                 </QuestionSection>
               </GraphContent>
             </GraphItem>
@@ -320,6 +321,7 @@ function Publishing() {
                 >
                   <BSOChart id='publishing.journals.indexes' />
                   <BSOChart id='publishing.journals.indexes-international' />
+                  <BSOChart id='publishing.journals.indexes-open' />
                   <BSOChart id='publishing.journals.indexes-fields' />
                   <BSOChart id='publishing.journals.indexes.wikipedia' />
                   <BSOChart id='publishing.journals.years' />

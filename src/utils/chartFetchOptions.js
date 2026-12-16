@@ -3157,15 +3157,45 @@ export default function getFetchOptions({
     publishingJournalsWikipedia: () => ({
       size: 0,
       aggs: {
-        'Wikipedia-en': {
+        en: {
           terms: {
-            field: 'liens.Wikipedia-en',
+            field: 'wikipedia.anglais',
             missing: false,
           },
         },
-        'Wikipedia-fr': {
+        fr: {
           terms: {
-            field: 'liens.Wikipedia-fr',
+            field: 'wikipedia.français',
+            missing: false,
+          },
+        },
+        de: {
+          terms: {
+            field: 'wikipedia.allemand',
+            missing: false,
+          },
+        },
+        cn: {
+          terms: {
+            field: 'wikipedia.chinois',
+            missing: false,
+          },
+        },
+        es: {
+          terms: {
+            field: 'wikipedia.espagnol',
+            missing: false,
+          },
+        },
+        it: {
+          terms: {
+            field: 'wikipedia.italien',
+            missing: false,
+          },
+        },
+        pt: {
+          terms: {
+            field: 'wikipedia.portugais',
             missing: false,
           },
         },
