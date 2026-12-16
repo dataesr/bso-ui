@@ -3116,6 +3116,12 @@ export default function getFetchOptions({
             missing: false,
           },
         },
+        PubMed: {
+          terms: {
+            field: 'liens.Medline',
+            missing: false,
+          },
+        },
         MIAR: {
           terms: {
             field: 'liens.MIAR',
@@ -3149,6 +3155,12 @@ export default function getFetchOptions({
         Scopus: {
           terms: {
             field: 'liens.Scopus',
+            missing: false,
+          },
+        },
+        Wos: {
+          terms: {
+            field: 'liens.Wos',
             missing: false,
           },
         },
