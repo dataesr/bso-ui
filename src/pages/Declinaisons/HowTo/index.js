@@ -64,8 +64,8 @@ function HowTo() {
                       confondues
                     </li>
                     <li>
-                      Pour les publications, le baromètre couvre la période de
-                      2013 à 2024, année de publication
+                      Pour les publications, le baromètre couvre la période depuis
+                      2013 année de publication
                     </li>
                     <li>Aucune donnée concernant les APC n'est à fournir</li>
                     <li>Une déduplication des publications sera effectuée</li>
@@ -207,8 +207,8 @@ function HowTo() {
                       chaque mise à jour.
                       {' '}
                     </b>
-                    Pour les publications, le baromètre couvre la période de
-                    2013 à 2024, année de publication.
+                    Pour les publications, le baromètre couvre la période depuis
+                    2013, année de publication.
                   </p>
                   <p>
                     <b>
